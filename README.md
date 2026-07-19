@@ -1,6 +1,6 @@
-# Hermes Workspace Landing
+# HermesChi Landing
 
-Landing page for `hermes-workspace.com`, built with Next.js 16, React 19, and Tailwind CSS 4.
+Landing page for `hermeschi.ir`, built with Next.js 16, React 19, and Tailwind CSS 4.
 
 ## Development
 

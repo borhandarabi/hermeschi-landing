@@ -3,18 +3,19 @@
 import { useState } from "react";
 import { Brand } from "./brand";
 import { SiteThemeToggle } from "./site-theme-toggle";
+import { LanguageToggle } from "./language-toggle";
 
 const navLinks = [
   { href: "#features", label: "Features" },
   { href: "#setup", label: "Setup" },
   { href: "#screenshots", label: "Screenshots" },
   {
-    href: "https://hermes-world.ai",
-    label: "HermesWorld",
+    href: "https://hermeschiworld.ir",
+    label: "HermesChiWorld",
     external: true,
   },
   {
-    href: "https://github.com/outsourc-e/hermes-workspace",
+    href: "https://github.com/borhandarabi/hermeschi",
     label: "GitHub",
     external: true,
   },
@@ -26,7 +27,7 @@ export function LandingNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 md:px-10 md:py-4">
-        <a href="#top" aria-label="Hermes Workspace home" className="flex items-center">
+        <a href="#top" aria-label="HermesChi home" className="flex items-center">
           <Brand compact />
         </a>
 
@@ -45,9 +46,10 @@ export function LandingNav() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <LanguageToggle />
           <SiteThemeToggle compact />
           <a
-            href="https://github.com/outsourc-e/hermes-workspace"
+            href="https://github.com/borhandarabi/hermeschi"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-primary inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium tracking-tight"
@@ -58,6 +60,7 @@ export function LandingNav() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <LanguageToggle />
           <SiteThemeToggle compact />
         <button
           onClick={() => setOpen(!open)}
@@ -93,7 +96,7 @@ export function LandingNav() {
               </a>
             ))}
             <a
-              href="https://github.com/outsourc-e/hermes-workspace"
+              href="https://github.com/borhandarabi/hermeschi"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}

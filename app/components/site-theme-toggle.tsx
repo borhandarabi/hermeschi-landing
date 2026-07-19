@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Mode = "light" | "dark";
-const STORAGE_KEY = "hermes-workspace-landing-theme";
+const STORAGE_KEY = "hermeschi-landing-theme";
 
 function apply(mode: Mode) {
   document.documentElement.setAttribute("data-theme", mode);

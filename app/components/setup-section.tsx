@@ -40,7 +40,7 @@ export function SetupSection() {
             <div className="mt-4">
               <TerminalCommand
                 lines={[
-                  { text: "curl -fsSL https://hermes-workspace.com/install.sh | bash" },
+                  { text: "curl -fsSL https://hermeschi.ir/install.sh | bash" },
                 ]}
               />
             </div>
@@ -66,9 +66,9 @@ export function SetupSection() {
               <TerminalCommand
                 lines={[
                   { text: "hermes gateway run", comment: "# terminal 1 · :8642" },
-                  { text: "cd ~/hermes-workspace && pnpm dev", comment: "# terminal 2 · :3000" },
+                  { text: "cd ~/hermeschi && pnpm dev", comment: "# terminal 2 · :3000" },
                 ]}
-                copyText={"hermes gateway run\ncd ~/hermes-workspace && pnpm dev"}
+                copyText={"hermes gateway run\ncd ~/hermeschi && pnpm dev"}
               />
             </div>
 

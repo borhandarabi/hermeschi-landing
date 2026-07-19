@@ -20,7 +20,7 @@ export function HeroSection() {
 
         {/* Star pill — social proof */}
         <a
-          href="https://github.com/outsourc-e/hermes-workspace"
+          href="https://github.com/borhandarabi/hermeschi"
           target="_blank"
           rel="noopener noreferrer"
           className="star-pill mx-auto inline-flex transition-transform hover:scale-[1.03]"
@@ -51,7 +51,7 @@ export function HeroSection() {
             <ArrowRightIcon className="h-4 w-4" />
           </a>
           <a
-            href="https://github.com/outsourc-e/hermes-workspace"
+            href="https://github.com/borhandarabi/hermeschi"
             target="_blank"
             rel="noopener noreferrer"
             className="cta-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-tight sm:w-auto"
@@ -65,7 +65,7 @@ export function HeroSection() {
         <Reveal delay={120}>
           <div className="mx-auto mt-10 max-w-xl">
             <TerminalCommand
-              lines={[{ text: "curl -fsSL https://hermes-workspace.com/install.sh | bash" }]}
+              lines={[{ text: "curl -fsSL https://hermeschi.ir/install.sh | bash" }]}
             />
           </div>
         </Reveal>

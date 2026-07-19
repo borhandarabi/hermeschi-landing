@@ -1,25 +1,25 @@
 import { Reveal } from "./reveal";
 
-const hermesWorldUrl = "https://hermes-world.ai";
-const playUrl = "https://play.hermes-world.ai/play/web/";
+const hermesWorldUrl = "https://hermeschiworld.ir";
+const playUrl = "https://hermeschiworld.ir/play/web/";
 
-export function HermesWorldSection() {
+export function HermesChiWorldSection() {
   return (
-    <section id="hermesworld" className="py-20 md:py-28">
+    <section id="hermeschiworld" className="py-20 md:py-28">
       <Reveal className="mx-auto max-w-2xl text-center">
         <div className="mb-5 flex justify-center">
           <img
-            src="/hermesworld-crest.png?v=4"
-            alt="HermesWorld"
+            src="/hermeschiworld-crest.png?v=4"
+            alt="HermesChiWorld"
             className="h-20 w-auto md:h-24"
           />
         </div>
         <p className="micro-label">Showcase</p>
         <h2 className="editorial-display mt-4 text-4xl text-[var(--foreground)] md:text-5xl">
-          Built with Hermes Workspace.
+          Built with HermesChi.
         </h2>
         <p className="mt-5 text-base text-[var(--muted-strong)] md:text-lg">
-          HermesWorld is the flagship example: an open-world MMO where your AI
+          HermesChiWorld is the flagship example: an open-world MMO where your AI
           agent is not a sidebar — it plays with you.
         </p>
       </Reveal>
@@ -28,7 +28,7 @@ export function HermesWorldSection() {
         <article className="frame mt-14 overflow-hidden">
           <div className="grid gap-px bg-[var(--border)] lg:grid-cols-[0.85fr_1.15fr]">
             <div className="bg-[var(--background)] p-6 md:p-8">
-              <p className="micro-label text-[var(--brand)]">HermesWorld</p>
+              <p className="micro-label text-[var(--brand)]">HermesChiWorld</p>
               <h3 className="editorial-display mt-4 max-w-xl text-3xl text-[var(--foreground)] md:text-4xl">
                 An MMO you play with your AI agent.
               </h3>
@@ -46,7 +46,7 @@ export function HermesWorldSection() {
                   rel="noopener noreferrer"
                   className="cta-primary inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium tracking-tight"
                 >
-                  Visit HermesWorld
+                  Visit HermesChiWorld
                   <ArrowRightIcon className="h-4 w-4" />
                 </a>
                 <a
@@ -63,7 +63,7 @@ export function HermesWorldSection() {
             <div className="bg-[var(--panel)] p-4 md:p-6">
               <div className="frame overflow-hidden">
                 <video
-                  src="/hermesworld-demo.mp4"
+                  src="/hermeschiworld-demo.mp4"
                   autoPlay
                   muted
                   loop
