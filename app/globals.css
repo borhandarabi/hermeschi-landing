@@ -315,12 +315,44 @@ body::before {
 
 /* ── RTL + Vazirmatn font for Persian ── */
 
+/* Override ALL font families when Persian is active */
 html[lang='fa'] body,
 html[lang='fa'] button,
 html[lang='fa'] input,
 html[lang='fa'] textarea,
-html[lang='fa'] select {
-  font-family: 'Vazirmatn', 'Inter', sans-serif;
+html[lang='fa'] select,
+html[lang='fa'] h1,
+html[lang='fa'] h2,
+html[lang='fa'] h3,
+html[lang='fa'] h4,
+html[lang='fa'] h5,
+html[lang='fa'] h6,
+html[lang='fa'] p,
+html[lang='fa'] span,
+html[lang='fa'] a,
+html[lang='fa'] div,
+html[lang='fa'] label,
+html[lang='fa'] code,
+html[lang='fa'] pre,
+html[lang='fa'] li,
+html[lang='fa'] td,
+html[lang='fa'] th {
+  font-family: 'Vazirmatn', 'Inter', 'Tahoma', sans-serif !important;
+}
+
+/* Override editorial-display (which uses serif) for Persian */
+html[lang='fa'] .editorial-display {
+  font-family: 'Vazirmatn', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* Override font-serif variable for Persian */
+html[lang='fa'] {
+  --font-sans: 'Vazirmatn', 'Inter', sans-serif;
+  --font-serif: 'Vazirmatn', 'Inter', sans-serif;
+}
+
+html[lang='fa'] body {
   line-height: 1.85;
 }
 
