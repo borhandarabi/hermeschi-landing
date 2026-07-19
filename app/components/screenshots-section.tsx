@@ -1,50 +1,28 @@
+"use client";
+
 import Image from "next/image";
 import { Reveal } from "./reveal";
-
-const screenshots = [
-  {
-    title: "Chat",
-    caption: "Multi-model conversations with real-time tool activity.",
-    src: "/screenshots/chat.png",
-  },
-  {
-    title: "Conductor",
-    caption: "Mission orchestrator — spawn parallel agents, watch them work.",
-    src: "/screenshots/conductor.png",
-  },
-  {
-    title: "Dashboard",
-    caption: "At-a-glance metrics across sessions, messages, tools, tokens.",
-    src: "/screenshots/dashboard.png",
-  },
-  {
-    title: "Memory",
-    caption: "Browse and search what your agent remembers.",
-    src: "/screenshots/memory.png",
-  },
-  {
-    title: "Terminal",
-    caption: "Browser-native pty inside the workspace.",
-    src: "/screenshots/terminal.png",
-  },
-  {
-    title: "Settings",
-    caption: "Themes, providers, accents — 8 paired light/dark themes.",
-    src: "/screenshots/settings.png",
-  },
-];
+import { useLocale } from "@/lib/use-locale";
 
 export function ScreenshotsSection() {
+  const { t } = useLocale();
+
+  const screenshots = [
+    { title: t('features.chat.title'), caption: t('features.chat.desc'), src: "/screenshots/chat.png" },
+    { title: t('features.swarm.title'), caption: t('features.swarm.desc'), src: "/screenshots/conductor.png" },
+    { title: t('features.dashboard.title'), caption: t('features.dashboard.desc'), src: "/screenshots/dashboard.png" },
+    { title: t('features.memory.title'), caption: t('features.memory.desc'), src: "/screenshots/memory.png" },
+    { title: t('features.terminal.title'), caption: t('features.terminal.desc'), src: "/screenshots/terminal.png" },
+    { title: t('settings.title'), caption: t('settings.title'), src: "/screenshots/settings.png" },
+  ];
+
   return (
     <section id="screenshots" className="py-20 md:py-28">
       <Reveal className="mx-auto max-w-2xl text-center">
-        <p className="micro-label">Screens</p>
+        <p className="micro-label">{t('screenshots.title')}</p>
         <h2 className="editorial-display mt-4 text-4xl text-[var(--foreground)] md:text-5xl">
-          Section by section.
+          {t('screenshots.subtitle')}
         </h2>
-        <p className="mt-5 text-base text-[var(--muted-strong)] md:text-lg">
-          Real product screens across the core workflow.
-        </p>
       </Reveal>
 
       <div className="mt-14 grid gap-px bg-[var(--border)] md:grid-cols-2">

@@ -1,69 +1,30 @@
+"use client";
+
 import type { ComponentType, SVGProps } from "react";
 import { Reveal } from "./reveal";
-
-type Feature = {
-  number: string;
-  title: string;
-  description: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
-};
-
-const features: Feature[] = [
-  {
-    number: "01",
-    title: "Multi-model chat",
-    description:
-      "Claude, GPT, Gemini, Codex, and local models in one conversation flow. Switch mid-thread without losing context.",
-    icon: ChatIcon,
-  },
-  {
-    number: "02",
-    title: "Memory & skills",
-    description:
-      "Persistent memory plus a deep catalog of 2,000+ skills your agent can pull from. Browse and edit live.",
-    icon: LibraryIcon,
-  },
-  {
-    number: "03",
-    title: "Integrated terminal",
-    description:
-      "Run commands where your agent lives — pty in the browser, full color, no leaving the workspace.",
-    icon: TerminalIcon,
-  },
-  {
-    number: "04",
-    title: "Real-time tool cards",
-    description:
-      "Watch the agent think and act with live tool states streaming into the UI. Approve, abort, inspect.",
-    icon: BoltIcon,
-  },
-  {
-    number: "05",
-    title: "Mobile-first PWA",
-    description:
-      "Full feature parity on desktop, tablet, or phone. Install to home screen, run offline, push notifications.",
-    icon: DeviceIcon,
-  },
-  {
-    number: "06",
-    title: "Conductor + Operations",
-    description:
-      "Mission orchestrator with parallel sub-agents, live worker grid, and an Operations console for managing every running agent.",
-    icon: LinkIcon,
-  },
-];
+import { useLocale } from "@/lib/use-locale";
 
 export function FeaturesSection() {
+  const { t } = useLocale();
+
+  const features = [
+    { number: "01", title: t('features.chat.title'), description: t('features.chat.desc'), icon: ChatIcon },
+    { number: "02", title: t('features.memory.title'), description: t('features.memory.desc'), icon: LibraryIcon },
+    { number: "03", title: t('features.terminal.title'), description: t('features.terminal.desc'), icon: TerminalIcon },
+    { number: "04", title: t('features.chat.title'), description: t('features.chat.desc'), icon: BoltIcon },
+    { number: "05", title: t('features.dashboard.title'), description: t('features.dashboard.desc'), icon: DeviceIcon },
+    { number: "06", title: t('features.swarm.title'), description: t('features.swarm.desc'), icon: LinkIcon },
+  ];
+
   return (
     <section id="features" className="py-20 md:py-28">
       <Reveal className="mx-auto max-w-2xl text-center">
-        <p className="micro-label">Features</p>
+        <p className="micro-label">{t('nav.features')}</p>
         <h2 className="editorial-display mt-4 text-4xl text-[var(--foreground)] md:text-5xl">
-          Built for agents that do real work.
+          {t('features.title')}
         </h2>
         <p className="mt-5 text-base text-[var(--muted-strong)] md:text-lg">
-          One interface for the parts of your agent that usually scatter
-          across terminals, tabs, and logs.
+          {t('features.subtitle')}
         </p>
       </Reveal>
 
@@ -72,10 +33,10 @@ export function FeaturesSection() {
           <hr className="editorial-rule" />
           <div className="flex flex-wrap items-baseline justify-center gap-x-12 gap-y-4 py-6">
             {[
-              { value: "6", label: "core surfaces" },
-              { value: "2,000+", label: "skills" },
-              { value: "5,500+", label: "stars" },
-              { value: "MIT", label: "open source" },
+              { value: "6", label: t('features.title') },
+              { value: "2,000+", label: t('features.skills.title') },
+              { value: "5,500+", label: t('hero.stars') },
+              { value: "MIT", label: t('hero.badge') },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="editorial-display text-3xl text-[var(--foreground)] md:text-4xl">
@@ -91,7 +52,7 @@ export function FeaturesSection() {
 
       <div className="grid gap-px bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature, index) => (
-          <Reveal key={feature.title} delay={index * 60}>
+          <Reveal key={feature.number} delay={index * 60}>
             <article className="group relative h-full bg-[var(--background)] p-6 transition-colors hover:bg-[var(--panel)]">
               <div className="flex items-start gap-3">
                 <span className="micro-label tabular-nums text-[var(--brand)]">

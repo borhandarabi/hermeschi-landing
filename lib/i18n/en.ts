@@ -69,6 +69,7 @@ export const EN = {
   'language.toggle': 'فارسی',
   'language.english': 'English',
   'language.persian': 'فارسی',
+  'settings.title': 'Settings',
 } as const
 
 export type TranslationKey = keyof typeof EN

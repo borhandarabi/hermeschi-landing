@@ -1,17 +1,11 @@
-import Image from "next/image";
+"use client";
 
-const footerLinks = [
-  {
-    label: "HermesChi",
-    href: "https://github.com/borhandarabi/hermeschi",
-  },
-  {
-    label: "Hermes Agent",
-    href: "https://github.com/NousResearch/hermes-agent",
-  },
-];
+import Image from "next/image";
+import { useLocale } from "@/lib/use-locale";
 
 export function FooterSection() {
+  const { t } = useLocale();
+
   return (
     <footer className="relative z-10 mt-12 border-t border-[var(--border)] bg-[var(--panel)] pb-16 md:pb-0">
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
@@ -23,27 +17,32 @@ export function FooterSection() {
             height={36}
             className="h-9 w-9 rounded-md border border-[var(--border)] bg-[var(--panel)] p-[3px] object-cover"
           />
-          <p className="micro-label">HermesChi · v2</p>
+          <p className="micro-label">{t('footer.version')}</p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm tracking-tight">
-            {footerLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--muted-strong)] transition-colors hover:text-[var(--foreground)]"
-              >
-                {link.label}
-              </a>
-            ))}
+            <a
+              href="https://github.com/borhandarabi/hermeschi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--muted-strong)] transition-colors hover:text-[var(--foreground)]"
+            >
+              {t('footer.github')}
+            </a>
+            <a
+              href="https://github.com/NousResearch/hermes-agent"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--muted-strong)] transition-colors hover:text-[var(--foreground)]"
+            >
+              Hermes Agent
+            </a>
           </div>
         </div>
       </div>
 
       <div className="border-t border-[var(--border-subtle)]">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 py-5 text-center text-xs tracking-tight text-[var(--muted)] md:flex-row md:items-center md:justify-between md:px-10 md:text-left">
-          <p>MIT License — open source forever</p>
-          <p>An editorial UI for Hermes Agent</p>
+          <p>MIT License</p>
+          <p>{t('footer.version')}</p>
         </div>
       </div>
     </footer>

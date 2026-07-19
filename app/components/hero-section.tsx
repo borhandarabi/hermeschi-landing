@@ -1,16 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import { Reveal } from "./reveal";
 import { TerminalCommand } from "./terminal-command";
+import { useLocale } from "@/lib/use-locale";
 
 export function HeroSection() {
+  const { t } = useLocale();
+
   return (
     <section id="top" className="relative pt-12 pb-16 md:pt-24 md:pb-24">
       <Reveal className="mx-auto max-w-4xl text-center">
-        {/* Bouncing avatar in editorial frame (restored from v1, retoned for paper) */}
         <div className="mb-8 flex justify-center">
           <Image
             src="/hermes-avatar.webp"
-            alt="Project Workspace"
+            alt="HermesChi"
             width={84}
             height={84}
             priority
@@ -18,7 +22,6 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Star pill — social proof */}
         <a
           href="https://github.com/borhandarabi/hermeschi"
           target="_blank"
@@ -26,28 +29,23 @@ export function HeroSection() {
           className="star-pill mx-auto inline-flex transition-transform hover:scale-[1.03]"
         >
           <StarIcon className="h-3 w-3" />
-          5,500+ stars on GitHub
+          5,500+ {t('hero.stars')} GitHub
         </a>
 
-        {/* Editorial display title */}
         <h1 className="editorial-display mx-auto mt-6 max-w-3xl text-balance text-5xl text-[var(--foreground)] md:text-6xl lg:text-7xl">
-          Your AI agent&rsquo;s<br />
-          command center.
+          {t('hero.title')}
         </h1>
 
-        {/* Sub */}
         <p className="mx-auto mt-7 max-w-2xl text-pretty text-base leading-relaxed text-[var(--muted-strong)] md:text-lg">
-          Chat, memory, skills, terminal, and files &mdash; one interface for
-          everything your agent does.
+          {t('hero.subtitle')}
         </p>
 
-        {/* CTAs */}
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
             href="#setup"
             className="cta-primary inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-tight sm:w-auto"
           >
-            Install
+            {t('hero.getStarted')}
             <ArrowRightIcon className="h-4 w-4" />
           </a>
           <a
@@ -57,11 +55,10 @@ export function HeroSection() {
             className="cta-secondary inline-flex w-full items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-medium tracking-tight sm:w-auto"
           >
             <StarIcon className="h-4 w-4" />
-            Star on GitHub
+            {t('hero.viewOnGithub')}
           </a>
         </div>
 
-        {/* Inline curl one-liner — instant credibility, with copy */}
         <Reveal delay={120}>
           <div className="mx-auto mt-10 max-w-xl">
             <TerminalCommand
@@ -71,7 +68,6 @@ export function HeroSection() {
         </Reveal>
       </Reveal>
 
-      {/* Demo video — thin frame, no shadow */}
       <Reveal delay={200}>
         <div className="mx-auto mt-16 max-w-5xl">
           <div className="frame overflow-hidden">

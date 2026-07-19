@@ -1,26 +1,30 @@
+"use client";
+
 import { Reveal } from "./reveal";
+import { useLocale } from "@/lib/use-locale";
 
 const hermesWorldUrl = "https://hermeschiworld.ir";
 const playUrl = "https://hermeschiworld.ir/play/web/";
 
 export function HermesChiWorldSection() {
+  const { t } = useLocale();
+
   return (
     <section id="hermeschiworld" className="py-20 md:py-28">
       <Reveal className="mx-auto max-w-2xl text-center">
         <div className="mb-5 flex justify-center">
           <img
             src="/hermeschiworld-crest.png?v=4"
-            alt="HermesChiWorld"
+            alt={t('hermeschiworld.title')}
             className="h-20 w-auto md:h-24"
           />
         </div>
-        <p className="micro-label">Showcase</p>
+        <p className="micro-label">{t('hermeschiworld.badge')}</p>
         <h2 className="editorial-display mt-4 text-4xl text-[var(--foreground)] md:text-5xl">
-          Built with HermesChi.
+          {t('hermeschiworld.builtWith')}
         </h2>
         <p className="mt-5 text-base text-[var(--muted-strong)] md:text-lg">
-          HermesChiWorld is the flagship example: an open-world MMO where your AI
-          agent is not a sidebar — it plays with you.
+          {t('hermeschiworld.desc')}
         </p>
       </Reveal>
 
@@ -28,15 +32,12 @@ export function HermesChiWorldSection() {
         <article className="frame mt-14 overflow-hidden">
           <div className="grid gap-px bg-[var(--border)] lg:grid-cols-[0.85fr_1.15fr]">
             <div className="bg-[var(--background)] p-6 md:p-8">
-              <p className="micro-label text-[var(--brand)]">HermesChiWorld</p>
+              <p className="micro-label text-[var(--brand)]">{t('hermeschiworld.title')}</p>
               <h3 className="editorial-display mt-4 max-w-xl text-3xl text-[var(--foreground)] md:text-4xl">
-                An MMO you play with your AI agent.
+                {t('hermeschiworld.subtitle')}
               </h3>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-[var(--muted-strong)] md:text-base">
-                Explore a persistent fantasy world, delegate tasks, run missions,
-                and bring agent workflows out of chat and into a playable world.
-                It is proof that Workspace can operate real products, not just
-                pretty demos.
+                {t('hermeschiworld.desc')}
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
@@ -46,7 +47,7 @@ export function HermesChiWorldSection() {
                   rel="noopener noreferrer"
                   className="cta-primary inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium tracking-tight"
                 >
-                  Visit HermesChiWorld
+                  {t('hermeschiworld.visit')}
                   <ArrowRightIcon className="h-4 w-4" />
                 </a>
                 <a
@@ -55,7 +56,7 @@ export function HermesChiWorldSection() {
                   rel="noopener noreferrer"
                   className="cta-secondary inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium tracking-tight"
                 >
-                  Play in browser
+                  {t('hermeschiworld.play')}
                 </a>
               </div>
             </div>
@@ -72,7 +73,7 @@ export function HermesChiWorldSection() {
                 />
               </div>
               <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-4">
-                <span className="micro-label">World demo</span>
+                <span className="micro-label">{t('hermeschiworld.title')}</span>
                 <span className="rounded-full border border-[var(--brand-line)] bg-[var(--brand-soft)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
                   Live
                 </span>
@@ -92,3 +93,4 @@ function ArrowRightIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+

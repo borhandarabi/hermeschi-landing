@@ -4,25 +4,27 @@ import { useState } from "react";
 import { Brand } from "./brand";
 import { SiteThemeToggle } from "./site-theme-toggle";
 import { LanguageToggle } from "./language-toggle";
-
-const navLinks = [
-  { href: "#features", label: "Features" },
-  { href: "#setup", label: "Setup" },
-  { href: "#screenshots", label: "Screenshots" },
-  {
-    href: "https://hermeschiworld.ir",
-    label: "HermesChiWorld",
-    external: true,
-  },
-  {
-    href: "https://github.com/borhandarabi/hermeschi",
-    label: "GitHub",
-    external: true,
-  },
-];
+import { useLocale } from "@/lib/use-locale";
 
 export function LandingNav() {
   const [open, setOpen] = useState(false);
+  const { t } = useLocale();
+
+  const navLinks = [
+    { href: "#features", label: t('nav.features') },
+    { href: "#setup", label: t('setup.title') },
+    { href: "#screenshots", label: t('screenshots.title') },
+    {
+      href: "https://hermeschiworld.ir",
+      label: t('nav.hermeschiworld'),
+      external: true,
+    },
+    {
+      href: "https://github.com/borhandarabi/hermeschi",
+      label: t('nav.github'),
+      external: true,
+    },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur-xl">
@@ -55,7 +57,7 @@ export function LandingNav() {
             className="cta-primary inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium tracking-tight"
           >
             <GitHubIcon className="h-3.5 w-3.5" />
-            Get started
+            {t('hero.getStarted')}
           </a>
         </div>
 
@@ -103,7 +105,7 @@ export function LandingNav() {
               className="cta-primary mt-2 flex items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-medium"
             >
               <GitHubIcon className="h-4 w-4" />
-              Get started
+              {t('hero.getStarted')}
             </a>
           </nav>
         </div>

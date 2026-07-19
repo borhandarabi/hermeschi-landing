@@ -74,6 +74,7 @@ const FA: LocaleTranslations = {
   'language.toggle': 'English',
   'language.english': 'English',
   'language.persian': 'فارسی',
+  'settings.title': 'تنظیمات',
 }
 
 export { FA }
